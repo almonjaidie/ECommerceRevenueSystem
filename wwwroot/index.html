@@ -1,0 +1,146 @@
+﻿ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdant Commerce | Revenue Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#f4f7f4;--panel:#fff;--ink:#17251d;--muted:#78867d;--green:#176b45;--light:#e7f3eb;--border:#e6ece7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:235px;background:#102b20;color:white;padding:28px 18px;flex-shrink:0}
+.brand{font-size:20px;font-weight:800;margin-bottom:38px}
+.brand span{color:#8fd4a9}
+.navlabel{font-size:10px;color:#91aa9a;letter-spacing:2px;margin:24px 10px 12px}
+.nav{padding:12px;border-radius:9px;color:#c4d4ca;margin:5px 0;font-size:14px}
+.nav.active{background:#24573d;color:white}
+main{padding:32px;width:100%;max-width:1600px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px}
+.status{background:var(--light);color:var(--green);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:21px;box-shadow:0 3px 12px #183b2010;min-width:0}
+.metric-label{font-size:12px;color:var(--muted);margin-bottom:15px}
+.metric{font-size:27px;font-weight:800;letter-spacing:-1px}
+.metric-note{font-size:11px;color:var(--muted);margin-top:9px}
+.middle{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin-bottom:20px}
+.section-title{font-size:15px;font-weight:750;margin:0 0 18px}
+.chartbox{height:280px;position:relative}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{text-align:left;color:var(--muted);font-weight:600;padding:12px 9px;border-bottom:1px solid var(--border)}
+td{padding:13px 9px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+.positive{color:var(--green);font-weight:700}
+.tablewrap{overflow-x:auto}
+.error{color:#b42318;background:#fff0ee;padding:12px;border-radius:8px;font-size:12px;margin-top:12px;display:none}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.middle,.bottom{grid-template-columns:1fr}}
+@media(max-width:650px){aside{display:none}main{padding:19px 13px}h1{font-size:21px}.grid{gap:10px}.card{padding:15px}.metric{font-size:22px}header{align-items:flex-start;flex-direction:column}.chartbox{height:240px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand">VERDANT<span>.</span></div>
+<div class="navlabel">WORKSPACE</div>
+<div class="nav active">◈ &nbsp; Revenue Overview</div>
+<div class="nav">▤ &nbsp; Sales Analytics</div>
+<div class="nav">▦ &nbsp; Products</div>
+<div class="nav">◎ &nbsp; Customers</div>
+<div class="nav">⌂ &nbsp; Stores</div>
+<div class="navlabel">SYSTEM</div>
+<div class="nav">⚙ &nbsp; Settings</div>
+</aside>
+<main>
+<header>
+<div><h1>Revenue Overview</h1><div class="sub">E-commerce performance and business intelligence</div></div>
+<div class="status" id="connection">● Connecting to API...</div>
+</header>
+<section class="grid">
+<div class="card"><div class="metric-label">TOTAL REVENUE</div><div class="metric" id="revenue">₱0.00</div><div class="metric-note">All recorded sales</div></div>
+<div class="card"><div class="metric-label">TOTAL PROFIT</div><div class="metric" id="profit">₱0.00</div><div class="metric-note">Recorded sales profit</div></div>
+<div class="card"><div class="metric-label">TOTAL ORDERS</div><div class="metric" id="sales">0</div><div class="metric-note">Transactions recorded</div></div>
+<div class="card"><div class="metric-label">UNITS SOLD</div><div class="metric" id="units">0</div><div class="metric-note">Total quantity sold</div></div>
+</section>
+<section class="grid">
+<div class="card"><div class="metric-label">TOTAL CUSTOMERS</div><div class="metric" id="customers">0</div></div>
+<div class="card"><div class="metric-label">TOTAL PRODUCTS</div><div class="metric" id="products">0</div></div>
+<div class="card"><div class="metric-label">TOTAL STORES</div><div class="metric" id="stores">0</div></div>
+<div class="card"><div class="metric-label">AVERAGE ORDER VALUE</div><div class="metric" id="average">₱0.00</div></div>
+</section>
+<section class="middle">
+<div class="card"><h2 class="section-title">Monthly Revenue</h2><div class="chartbox"><canvas id="monthlyChart"></canvas></div></div>
+<div class="card"><h2 class="section-title">Revenue by Category</h2><div class="chartbox"><canvas id="categoryChart"></canvas></div></div>
+</section>
+<section class="middle">
+<div class="card"><h2 class="section-title">Top Products</h2><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS</th><th>REVENUE</th></tr></thead><tbody id="topProducts"><tr><td colspan="3">Loading...</td></tr></tbody></table></div></div>
+<div class="card"><h2 class="section-title">Revenue by Store</h2><div class="tablewrap"><table><thead><tr><th>STORE</th><th>ORDERS</th><th>REVENUE</th></tr></thead><tbody id="storesTable"><tr><td colspan="3">Loading...</td></tr></tbody></table></div></div>
+</section>
+<section class="card">
+<h2 class="section-title">Recent Sales Transactions</h2>
+<div class="tablewrap"><table><thead><tr><th>ORDER ID</th><th>DATE</th><th>PRODUCT</th><th>CUSTOMER</th><th>STORE</th><th>QTY</th><th>REVENUE</th><th>PROFIT</th></tr></thead><tbody id="recentSales"><tr><td colspan="8">Loading sales...</td></tr></tbody></table></div>
+<div class="error" id="error"></div>
+</section>
+<footer>VERDANT COMMERCE · E-COMMERCE REVENUE INTELLIGENCE SYSTEM</footer>
+</main>
+</div>
+<script>
+const API='/api/analytics';
+const money=v=>'₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+let monthlyChart,categoryChart;
+async function get(path){
+ const r=await fetch(`${API}/${path}`);
+ if(!r.ok)throw new Error(`${path}: HTTP ${r.status}`);
+ return r.json();
+}
+function set(id,value){document.getElementById(id).textContent=value}
+function rows(id,items,render,empty='No records available'){
+ document.getElementById(id).innerHTML=items.length?items.map(render).join(''):`<tr><td colspan="8">${empty}</td></tr>`;
+}
+async function loadDashboard(){
+ const errors=[];
+ const jobs=[
+ ['summary',async d=>{
+ set('revenue',money(d.totalRevenue));set('profit',money(d.totalProfit));
+ set('sales',d.totalSales);set('units',d.totalUnitsSold);
+ set('customers',d.totalCustomers);set('products',d.totalProducts);
+ set('stores',d.totalStores);set('average',money(d.avgOrderValue));
+ }],
+ ['monthly-revenue',async d=>{
+ if(monthlyChart)monthlyChart.destroy();
+ monthlyChart=new Chart(document.getElementById('monthlyChart'),{
+ type:'line',data:{labels:d.map(x=>x.label),datasets:[{label:'Revenue',data:d.map(x=>x.totalRevenue),borderColor:'#176b45',backgroundColor:'rgba(23,107,69,.12)',fill:true,tension:.35}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+ });
+ }],
+ ['revenue-by-category',async d=>{
+ if(categoryChart)categoryChart.destroy();
+ categoryChart=new Chart(document.getElementById('categoryChart'),{
+ type:'doughnut',data:{labels:d.map(x=>x.category),datasets:[{data:d.map(x=>x.totalRevenue),backgroundColor:['#176b45','#4a9a70','#8ac6a0','#c5dfcc','#a3bca9']}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}
+ });
+ }],
+ ['top-products',async d=>rows('topProducts',d,(x)=>`<tr><td>${x.productName}</td><td>${x.totalQuantitySold}</td><td class="positive">${money(x.totalRevenue)}</td></tr>`)],
+ ['revenue-by-store',async d=>rows('storesTable',d,x=>`<tr><td>${x.storeName}</td><td>${x.salesCount}</td><td class="positive">${money(x.totalRevenue)}</td></tr>`)],
+ ['recent-sales',async d=>rows('recentSales',d,x=>`<tr><td>#${x.salesKey}</td><td>${x.date}</td><td>${x.productName}</td><td>${x.customerName}</td><td>${x.storeName}</td><td>${x.quantitySold}</td><td>${money(x.totalRevenue)}</td><td class="positive">${money(x.profit)}</td></tr>`)]
+ ];
+ await Promise.all(jobs.map(async ([path,render])=>{
+ try{await render(await get(path))}
+ catch(e){errors.push(e.message);console.error(e)}
+ }));
+ set('connection',errors.length?'● Partial connection':'● API Connected');
+ document.getElementById('connection').style.background=errors.length?'#fff0ee':'#e7f3eb';
+ document.getElementById('connection').style.color=errors.length?'#b42318':'#176b45';
+ const error=document.getElementById('error');
+ if(errors.length){error.style.display='block';error.textContent='Some dashboard data could not load: '+errors.join(' | ')}
+ else error.style.display='none';
+}
+loadDashboard();
+</script>
+</body>
+</html>

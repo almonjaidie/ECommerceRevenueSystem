@@ -1,0 +1,105 @@
+﻿<ContentPage
+    x:Class="ECommerceRevenue.Mobile.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F3F7F4"
+    Title="Verdant Commerce">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="18">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="VERDANT COMMERCE"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#23734B"/>
+                <Label Text="Revenue Dashboard"
+                       FontSize="27"
+                       FontAttributes="Bold"
+                       TextColor="#173526"/>
+                <Label Text="E-Commerce Business Intelligence"
+                       FontSize="13"
+                       TextColor="#77877D"/>
+            </VerticalStackLayout>
+
+            <Button Text="↻  Refresh Dashboard"
+                    Clicked="OnRefreshClicked"
+                    BackgroundColor="#176B45"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="48"/>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="#176B45"/>
+
+            <Label x:Name="StatusLabel"
+                   Text="Connecting to server..."
+                   FontSize="12"
+                   TextColor="#77877D"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                <Border Grid.Row="0" Grid.Column="0" Padding="15" BackgroundColor="White" Stroke="#E1EAE3" StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="TOTAL REVENUE" FontSize="11" TextColor="#77877D"/>
+                        <Label x:Name="RevenueLabel" Text="₱0.00" FontSize="23" FontAttributes="Bold" TextColor="#176B45"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" Padding="15" BackgroundColor="White" Stroke="#E1EAE3" StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="TOTAL PROFIT" FontSize="11" TextColor="#77877D"/>
+                        <Label x:Name="ProfitLabel" Text="₱0.00" FontSize="23" FontAttributes="Bold" TextColor="#176B45"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Padding="15" BackgroundColor="White" Stroke="#E1EAE3" StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="TOTAL ORDERS" FontSize="11" TextColor="#77877D"/>
+                        <Label x:Name="SalesLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#173526"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Padding="15" BackgroundColor="White" Stroke="#E1EAE3" StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="UNITS SOLD" FontSize="11" TextColor="#77877D"/>
+                        <Label x:Name="UnitsLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#173526"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Border Padding="17" BackgroundColor="White" Stroke="#E1EAE3" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Business Overview" FontSize="17" FontAttributes="Bold" TextColor="#173526"/>
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="13">
+                        <Label Text="Total Customers" TextColor="#77877D"/>
+                        <Label x:Name="CustomersLabel" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#173526"/>
+
+                        <Label Grid.Row="1" Text="Total Products" TextColor="#77877D"/>
+                        <Label x:Name="ProductsLabel" Grid.Row="1" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#173526"/>
+
+                        <Label Grid.Row="2" Text="Total Stores" TextColor="#77877D"/>
+                        <Label x:Name="StoresLabel" Grid.Row="2" Grid.Column="1" Text="0" FontAttributes="Bold" TextColor="#173526"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Recent Sales" FontSize="19" FontAttributes="Bold" TextColor="#173526"/>
+
+            <VerticalStackLayout x:Name="RecentSalesList" Spacing="10">
+                <Label Text="Loading transactions..." TextColor="#77877D"/>
+            </VerticalStackLayout>
+
+            <Label Text="VERDANT COMMERCE  •  MOBILE ANALYTICS"
+                   FontSize="10"
+                   TextColor="#91A097"
+                   HorizontalOptions="Center"
+                   Margin="0,15,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
